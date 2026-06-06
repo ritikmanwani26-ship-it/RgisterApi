@@ -48,23 +48,23 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 var app = builder.Build();
 
-// ---------------- SWAGGER ----------------
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "RgisterApi v1");
-        c.RoutePrefix = "swagger";
-    });
-}
+// ---------------- ROOT ENDPOINT ----------------
+app.MapGet("/", () => "API is running");
 
+// ---------------- SWAGGER (ALWAYS ENABLED) ----------------
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "RgisterApi v1");
+    c.RoutePrefix = "swagger";
+});
+
+// ---------------- MIDDLEWARE ----------------
 app.UseHttpsRedirection();
 
-// ---------------- CORS ----------------
 app.UseCors("AllowAll");
 
-// 🔥 IMPORTANT ORDER (JWT)
+// 🔥 JWT ORDER IS IMPORTANT
 app.UseAuthentication();
 app.UseAuthorization();
 
